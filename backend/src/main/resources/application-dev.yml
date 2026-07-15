@@ -1,0 +1,29 @@
+# Local dev overrides — run with:
+#   mvn spring-boot:run -Dspring-boot.run.profiles=dev
+#
+# These override application.yml values for a local dev environment.
+# No real AI keys needed to start; AI features fail gracefully without them.
+
+nexus:
+  jwt:
+    secret: dev-secret-that-is-at-least-32-bytes-long-for-hs256!!!!
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+  flyway:
+    enabled: false
+
+  ai:
+    openai:
+      api-key: skip
+      chat:
+        base-url: http://localhost:9999
+        api-key: skip
+        model: gpt-4o-mini
+      embedding:
+        base-url: http://localhost:9998
+        api-key: skip
+        model: text-embedding-3-small
