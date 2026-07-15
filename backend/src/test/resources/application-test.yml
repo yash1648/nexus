@@ -1,0 +1,55 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/nexus
+    username: test
+    password: test
+    hikari:
+      maximum-pool-size: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: false
+
+  ai:
+    openai:
+      api-key: test-key
+      chat:
+        base-url: http://localhost:9999
+        api-key: test-key
+        model: gpt-4o-mini
+      embedding:
+        base-url: http://localhost:9998
+        api-key: test-key
+        model: text-embedding-3-small
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        distance-type: COSINE_DISTANCE
+        index-type: HNSW
+        dimensions: 4
+
+nexus:
+  jwt:
+    secret: dGVzdC1zZWNyZXQtdGhhdC1pcy0zMi1jaGFyYWN0ZXJzLWxvbmch
+    access-ttl-minutes: 15
+    refresh-ttl-days: 30
+  cors:
+    allowed-origins: http://localhost:5173
+  storage:
+    type: local
+    local-dir: ${java.io.tmpdir}/nexus-test-storage
+  rag:
+    candidate-count: 10
+    context-max-tokens: 1000
+    final-context-chunks: 5
+
+logging:
+  level:
+    com.nexus: DEBUG
