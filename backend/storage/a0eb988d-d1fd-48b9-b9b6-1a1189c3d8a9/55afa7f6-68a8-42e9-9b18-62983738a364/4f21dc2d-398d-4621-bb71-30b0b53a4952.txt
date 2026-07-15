@@ -1,5 +1,0 @@
-Nexus is a Java-native AI knowledge workspace. It uses PostgreSQL with the PGVector
-extension for semantic search. Documents are split into chunks, embedded with an
-embedding model, and stored in a vector index. Each knowledge space is isolated, so a
-query inside one space never retrieves chunks from a different space. The system prompt
-of a space controls how retrieved context is used when answering questions.

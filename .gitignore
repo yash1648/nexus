@@ -52,6 +52,7 @@ dist/
 storage/*
 !storage/.gitkeep
 storage/data/
+backend/storage/
 
 ##############################
 # Docker
