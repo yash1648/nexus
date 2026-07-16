@@ -11,7 +11,7 @@ import {
 import { cn } from '../../lib/utils';
 import { useState } from 'react';
 
-export function Sidebar() {
+export function Sidebar({ mobileOpen = false, onClose }: { mobileOpen?: boolean; onClose?: () => void }) {
   const { user, logout } = useAuth();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
@@ -25,8 +25,10 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        'relative z-40 h-screen glass border-r border-border/40 transition-all duration-300',
-        collapsed ? 'w-16' : 'w-64'
+        'glass border-r border-border/40 transition-all duration-300 z-40 h-dvh',
+        'hidden lg:flex lg:flex-col',
+        collapsed ? 'lg:w-16' : 'lg:w-64',
+        mobileOpen && 'max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:flex max-lg:flex-col max-lg:w-64'
       )}
     >
       <div className="flex h-full flex-col">
@@ -58,10 +60,11 @@ export function Sidebar() {
               <NavLink
                 key={item.href}
                 to={item.href}
+                onClick={onClose}
                 className={({ isActive }) => cn(
                   'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200',
                   isActive || isHome
-                    ? 'bg-primary/15 text-primary glow-cyan-sm'
+                    ? 'bg-primary/15 text-primary glow-primary-sm'
                     : 'text-muted-foreground hover:text-foreground hover:bg-white/[0.04]',
                   collapsed && 'justify-center px-0'
                 )}
@@ -85,7 +88,7 @@ export function Sidebar() {
               <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
             </div>
             <button
-              onClick={logout}
+              onClick={() => { logout(); onClose?.(); }}
               className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/20 transition-colors"
               title="Log out"
             >

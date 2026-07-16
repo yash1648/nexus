@@ -4,25 +4,27 @@
 
 @layer base {
   :root {
-    --background: 240 27% 5%;
+    --background: 222 47% 11%;
     --foreground: 210 40% 98%;
-    --card: 240 20% 10%;
+    --card: 222 40% 14%;
     --card-foreground: 210 40% 98%;
-    --popover: 240 20% 10%;
+    --popover: 222 44% 13%;
     --popover-foreground: 210 40% 98%;
-    --primary: 187 100% 50%;
-    --primary-foreground: 240 27% 5%;
-    --secondary: 240 15% 15%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 240 15% 12%;
-    --muted-foreground: 240 10% 55%;
-    --accent: 340 100% 60%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 240 15% 18%;
-    --input: 240 15% 18%;
-    --ring: 187 100% 50%;
+    --primary: 262 83% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 239 84% 67%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 222 30% 18%;
+    --muted-foreground: 215 18% 68%;
+    --accent: 192 91% 50%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 65% 50%;
+    --success-foreground: 222 47% 11%;
+    --border: 220 24% 24%;
+    --input: 220 24% 24%;
+    --ring: 262 83% 66%;
     --radius: 0.75rem;
   }
 }
@@ -48,68 +50,131 @@
 
   /* ── Glass morphism ── */
   .glass {
-    background: hsl(var(--card) / 0.65);
+    background: hsl(var(--card) / 0.6);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid hsl(var(--border) / 0.35);
+    border: 1px solid hsl(var(--border) / 0.6);
   }
 
   .glass-strong {
-    background: hsl(var(--card) / 0.85);
+    background: hsl(var(--card) / 0.82);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid hsl(var(--border) / 0.5);
+    border: 1px solid hsl(var(--border) / 0.7);
   }
 
   /* ── Grid overlay ── */
   .bg-grid {
-    background-image: radial-gradient(circle, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-image: radial-gradient(circle, hsl(var(--border) / 0.5) 1px, transparent 1px);
     background-size: 40px 40px;
   }
 
   /* ── Animated gradient backgrounds ── */
   .animate-gradient {
-    background: linear-gradient(-45deg, hsl(240 27% 5%), hsl(240 20% 8%), hsl(187 100% 5%), hsl(240 20% 8%));
+    background: linear-gradient(-45deg, hsl(222 47% 11%), hsl(239 84% 20%), hsl(192 91% 12%), hsl(262 83% 16%));
     background-size: 400% 400%;
     animation: gradient-shift 15s ease infinite;
   }
 
   .animate-gradient-auth {
-    background: linear-gradient(135deg, hsl(240 27% 5%), hsl(187 100% 8%), hsl(340 100% 8%), hsl(240 27% 5%));
+    background: linear-gradient(135deg, hsl(222 47% 11%), hsl(262 83% 18%), hsl(192 91% 14%), hsl(222 47% 11%));
     background-size: 400% 400%;
     animation: gradient-shift 20s ease infinite;
   }
 
   /* ── Glow effects ── */
-  .glow-cyan {
-    box-shadow: 0 0 24px hsl(187 100% 50% / 0.12), 0 0 48px hsl(187 100% 50% / 0.04);
+  .glow-primary {
+    box-shadow: 0 0 24px hsl(262 83% 66% / 0.16), 0 0 48px hsl(262 83% 66% / 0.05);
   }
-
-  .glow-cyan-sm {
-    box-shadow: 0 0 12px hsl(187 100% 50% / 0.15), 0 0 24px hsl(187 100% 50% / 0.05);
+  .glow-primary-sm {
+    box-shadow: 0 0 12px hsl(262 83% 66% / 0.2), 0 0 24px hsl(262 83% 66% / 0.06);
   }
-
-  .glow-magenta {
-    box-shadow: 0 0 24px hsl(340 100% 60% / 0.12), 0 0 48px hsl(340 100% 60% / 0.04);
+  .glow-accent {
+    box-shadow: 0 0 24px hsl(192 91% 50% / 0.16), 0 0 48px hsl(192 91% 50% / 0.05);
+  }
+  .glow-accent-sm {
+    box-shadow: 0 0 12px hsl(192 91% 50% / 0.2), 0 0 24px hsl(192 91% 50% / 0.06);
   }
 
   /* ── Gradient text ── */
-  .text-gradient-cyan {
-    background: linear-gradient(135deg, hsl(187 100% 50%), hsl(187 80% 70%));
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(262 83% 72%), hsl(239 84% 84%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-accent {
+    background: linear-gradient(135deg, hsl(192 91% 58%), hsl(190 90% 78%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .text-gradient-magenta {
-    background: linear-gradient(135deg, hsl(340 100% 60%), hsl(340 80% 70%));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  /* ── Chat markdown (replaces @tailwindcss/typography, which isn't installed) ── */
+  .markdown-body {
+    @apply text-sm leading-relaxed text-foreground/90;
+  }
+  .markdown-body > * + * {
+    @apply mt-3;
+  }
+  .markdown-body h1 {
+    @apply text-xl font-bold mt-4 mb-2;
+  }
+  .markdown-body h2 {
+    @apply text-lg font-semibold mt-4 mb-2;
+  }
+  .markdown-body h3 {
+    @apply text-base font-semibold mt-3 mb-1.5;
+  }
+  .markdown-body p {
+    @apply leading-relaxed;
+  }
+  .markdown-body ul {
+    @apply list-disc pl-5 space-y-1;
+  }
+  .markdown-body ol {
+    @apply list-decimal pl-5 space-y-1;
+  }
+  .markdown-body a {
+    @apply text-primary underline underline-offset-2 hover:text-primary/80;
+  }
+  .markdown-body code {
+    @apply bg-black/30 text-foreground px-1 py-0.5 rounded text-xs font-mono;
+  }
+  .markdown-body pre {
+    @apply bg-black/40 border border-border/40 rounded-lg p-3 overflow-x-auto my-2;
+  }
+  .markdown-body pre code {
+    @apply bg-transparent p-0 text-xs;
+  }
+  .markdown-body blockquote {
+    @apply border-l-2 border-primary/40 pl-3 text-muted-foreground italic;
+  }
+  .markdown-body table {
+    @apply w-full text-xs border-collapse;
+  }
+  .markdown-body th,
+  .markdown-body td {
+    @apply border border-border/40 px-2 py-1 text-left;
   }
 }
 
 @keyframes gradient-shift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
+}
+
+@keyframes slide-in {
+  from { transform: translateY(1rem); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Respect users who prefer reduced motion: kill the infinite gradients, spins, and slide-in */
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient,
+  .animate-gradient-auth,
+  .animate-spin,
+  .animate-slide-in {
+    animation: none !important;
+  }
 }

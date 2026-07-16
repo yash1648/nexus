@@ -49,8 +49,12 @@ class DocumentChunkerTest {
 
     @Test
     void chunk_MultiPageContent_CreatesChunksWithPageNumbers() {
-        var page1 = new DocumentNormalizer.NormalizedPage(1, "Page one content with enough text to fill a substantial paragraph that should produce at least something interesting for the chunking algorithm to work with.");
-        var page2 = new DocumentNormalizer.NormalizedPage(2, "Page two content with enough text to fill a substantial paragraph that should produce at least something interesting for the chunking algorithm to work with.");
+        // Each page needs ~2000 chars so the combined text (~4000) exceeds
+        // TARGET_TOKENS (800 ≈ 3200 chars), forcing at least 2 chunks with different page numbers.
+        String p1 = "Page one content. ".repeat(90);  // ~1800 chars
+        String p2 = "Page two content. ".repeat(90);  // ~1800 chars
+        var page1 = new DocumentNormalizer.NormalizedPage(1, p1);
+        var page2 = new DocumentNormalizer.NormalizedPage(2, p2);
         var doc = new DocumentNormalizer.NormalizedDocument(List.of(page1, page2), "text/plain");
 
         List<DocumentChunker.NexusChunk> chunks = chunker.chunk(doc, documentId, "multi.txt");

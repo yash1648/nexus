@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { api } from '../../lib/api';
 import { Button } from '../../components/ui/Button';
+import { toast } from '../../components/ui/Toaster';
 import type { Conversation, Message, Citation } from '../../types';
 import {
   Send, Plus, MessageSquare, Trash2, Loader2, Bot,
@@ -19,14 +20,15 @@ function CitationCard({ citation }: { citation: Citation }) {
     <div className="border border-border/40 rounded-lg text-sm bg-black/20">
       <button
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="flex items-center gap-2 w-full px-3 py-2 text-left hover:bg-white/[0.04] transition-colors"
       >
-        <ExternalLink className="w-3.5 h-3.5 text-primary flex-shrink-0" />
-        <span className="font-medium truncate">{citation.document_name || 'Source'}</span>
-        <span className="text-muted-foreground ml-auto text-xs">Source {citation.number}</span>
+              <ExternalLink className="w-3.5 h-3.5 text-accent flex-shrink-0" />
+              <span className="font-medium truncate text-accent">{citation.document_name || 'Source'}</span>
+              <span className="text-accent ml-auto text-xs">Source {citation.number}</span>
       </button>
       {open && (
-        <div className="px-3 py-2 border-t border-border/30 text-muted-foreground text-xs leading-relaxed">
+          <div className="px-3 py-2 border-t border-border/30 text-accent text-xs leading-relaxed">
           {citation.quote}
         </div>
       )}
@@ -44,12 +46,12 @@ function MessageBubble({ message }: { message: Message }) {
         {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
       </div>
       <div className={`max-w-[75%] space-y-2 ${isUser ? 'items-end' : 'items-start'}`}>
-        <div className={`rounded-xl px-4 py-3 ${
-          isUser
-            ? 'bg-primary/15 text-foreground border border-primary/20'
-            : 'glass'
-        }`}>
-          <div className="prose prose-sm dark:prose-invert max-w-none prose-p:text-foreground/90 prose-headings:text-foreground">
+      <div className={`rounded-xl px-4 py-3 ${
+        isUser
+          ? 'bg-primary/15 text-foreground border border-primary/25'
+          : 'glass'
+      }`}>
+          <div className="markdown-body max-w-none">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
           </div>
         </div>
@@ -196,6 +198,7 @@ export function ChatPage() {
             finishStream();
           } else if (parsed.event === 'message.error') {
             console.error('Stream error:', parsed.data);
+            toast({ title: 'Something went wrong', description: parsed.data || 'Failed to generate a response.', variant: 'destructive' });
             finishStream();
           }
         }
@@ -223,7 +226,8 @@ export function ChatPage() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] -m-6">
+    <div className="flex h-[calc(100dvh-4rem)] -m-6">
+      <h1 className="sr-only">{space?.name || 'Chat'}</h1>
       {/* Conversation sidebar */}
       {sidebarOpen && (
         <div className="w-72 border-r border-border/40 flex flex-col glass">
@@ -257,7 +261,8 @@ export function ChatPage() {
                 </Link>
                 <button
                   onClick={() => deleteConversation.mutate(conv.id)}
-                  className="opacity-0 group-hover:opacity-100 p-1.5 rounded text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
+                  aria-label="Delete conversation"
+                  className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 p-1.5 rounded text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -270,7 +275,7 @@ export function ChatPage() {
       {/* Main chat area */}
       <div className="flex-1 flex flex-col">
         {/* Chat header */}
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-border/40 glass-strong">
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-border/40 glass-strong glow-primary-sm">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="p-1.5 rounded-lg hover:bg-white/[0.06] text-muted-foreground transition-colors"
@@ -294,8 +299,8 @@ export function ChatPage() {
         <div className="flex-1 overflow-y-auto px-4 py-6 space-y-6">
           {!conversationId && (
             <div className="flex flex-col items-center justify-center h-full text-center space-y-4">
-              <div className="p-4 rounded-2xl bg-primary/10">
-                <Bot className="w-10 h-10 text-primary" />
+              <div className="p-4 rounded-2xl bg-primary/10 glow-primary">
+                <Bot className="w-10 h-10 text-accent" />
               </div>
               <div>
                 <p className="text-lg font-medium text-foreground">Start a conversation</p>
@@ -325,6 +330,7 @@ export function ChatPage() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
               placeholder="Ask a question about your documents..."
+              aria-label="Ask a question about your documents"
               disabled={isStreaming}
               className="flex-1 px-4 py-2.5 bg-black/20 border border-border/50 rounded-lg text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 transition-all disabled:opacity-50"
             />

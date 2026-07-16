@@ -10,27 +10,27 @@ interface ToastProps {
 
 export function Toast({ title, description, variant = 'default', onClose }: ToastProps) {
   const variants = {
-    default: 'bg-white border border-gray-200',
-    destructive: 'bg-red-50 border border-red-200',
-    success: 'bg-green-50 border border-green-200',
+    default: 'bg-popover text-popover-foreground border-border',
+    destructive: 'bg-destructive/10 text-destructive border-destructive/30',
+    success: 'bg-success/10 text-success border-success/30',
   };
 
   return (
     <div
       className={cn(
-        'fixed bottom-4 right-4 z-50 w-full max-w-sm rounded-lg shadow-lg p-4 animate-slide-in',
+        'pointer-events-auto fixed bottom-4 right-4 z-50 w-full max-w-sm rounded-lg shadow-lg p-4 animate-slide-in',
         variants[variant]
       )}
       role="alert"
     >
       <div className="flex items-start gap-3">
         <div className="flex-1">
-          <p className="font-medium text-gray-900">{title}</p>
-          {description && <p className="text-sm text-gray-600 mt-1">{description}</p>}
+          <p className="font-medium">{title}</p>
+          {description && <p className="text-sm opacity-80 mt-1">{description}</p>}
         </div>
         <button
           onClick={onClose}
-          className="text-gray-400 hover:text-gray-600 transition-colors"
+          className="text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Close"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

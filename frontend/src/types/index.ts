@@ -7,6 +7,7 @@ export interface KnowledgeSpace {
   document_count: number;
   created_at: string;
   updated_at: string;
+  doc_count?: number;
 }
 
 export interface Document {

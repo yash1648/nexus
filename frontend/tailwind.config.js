@@ -24,6 +24,10 @@ export default {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
@@ -53,11 +57,16 @@ export default {
       animation: {
         gradient: "gradient-shift 15s ease infinite",
         "gradient-auth": "gradient-shift 20s ease infinite",
+        "slide-in": "slide-in 200ms ease-out",
       },
       keyframes: {
         "gradient-shift": {
           "0%, 100%": { backgroundPosition: "0% 50%" },
           "50%": { backgroundPosition: "100% 50%" },
+        },
+        "slide-in": {
+          from: { transform: "translateY(1rem)", opacity: "0" },
+          to: { transform: "translateY(0)", opacity: "1" },
         },
       },
     },

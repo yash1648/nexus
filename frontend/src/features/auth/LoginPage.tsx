@@ -35,7 +35,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden">
+    <div className="min-h-dvh flex items-center justify-center px-4 py-12 relative overflow-hidden">
       {/* Animated gradient background */}
       <div className="absolute inset-0 animate-gradient-auth" />
       <div className="absolute inset-0 bg-grid bg-[length:40px_40px] opacity-30" />
@@ -48,12 +48,12 @@ export function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-extrabold tracking-tight">
-            <span className="text-gradient-cyan">Nexus</span>
+            <span className="text-gradient-primary">Nexus</span>
           </h1>
           <p className="text-muted-foreground mt-2">AI Knowledge Workspace</p>
         </div>
 
-        <div className="glass rounded-xl p-8 glow-cyan">
+        <div className="glass rounded-2xl p-8 glow-primary">
           {error && (
             <Alert className="mb-4" variant="destructive">
               <AlertDescription>{error}</AlertDescription>
@@ -69,7 +69,7 @@ export function LoginPage() {
                 {...register('email')}
                 disabled={isSubmitting}
                 aria-invalid={!!errors.email}
-                className="bg-black/20 border-border/50 focus:border-primary/50"
+                className="bg-background border-border/50 focus:border-primary/50"
               />
               {errors.email && (
                 <p className="text-sm text-destructive">{errors.email.message}</p>
@@ -84,13 +84,13 @@ export function LoginPage() {
                 {...register('password')}
                 disabled={isSubmitting}
                 aria-invalid={!!errors.password}
-                className="bg-black/20 border-border/50 focus:border-primary/50"
+                className="bg-background border-border/50 focus:border-primary/50"
               />
               {errors.password && (
                 <p className="text-sm text-destructive">{errors.password.message}</p>
               )}
             </div>
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
+            <Button type="submit" variant="default" size="lg" className="w-full" loading={isSubmitting}>
               {isSubmitting ? 'Signing in...' : 'Sign in'}
             </Button>
           </form>
